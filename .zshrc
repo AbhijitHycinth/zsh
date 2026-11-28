@@ -62,43 +62,48 @@ zstyle ':completion:*' menu select
 # Example: "doc" can complete to "Documents"
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'  # lowercase input matches upper and lower
 
-# =========================================================
-# Fuzzy finder
-# =========================================================
+# # =========================================================
+# # Fuzzy finder Not required in oh my zsh. already present inside completeion.zsh
+# # =========================================================
 
-# macOS / Homebrew (Apple Silicon)
-if [[ -f /opt/homebrew/opt/fzf/shell/key-bindings.zsh ]]; then
-  source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
-  source /opt/homebrew/opt/fzf/shell/completion.zsh
-fi
+# # macOS / Homebrew (Apple Silicon)
+# if [[ -f /opt/homebrew/opt/fzf/shell/key-bindings.zsh ]]; then
+#   source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
+#   source /opt/homebrew/opt/fzf/shell/completion.zsh
+# fi
 
-# macOS / Homebrew (Intel)
-if [[ -f /usr/local/opt/fzf/shell/key-bindings.zsh ]]; then
-  source /usr/local/opt/fzf/shell/key-bindings.zsh
-  source /usr/local/opt/fzf/shell/completion.zsh
-fi
+# # macOS / Homebrew (Intel)
+# if [[ -f /usr/local/opt/fzf/shell/key-bindings.zsh ]]; then
+#   source /usr/local/opt/fzf/shell/key-bindings.zsh
+#   source /usr/local/opt/fzf/shell/completion.zsh
+# fi
 
-# Arch
-if [[ -f /usr/share/fzf/key-bindings.zsh ]]; then
-  source /usr/share/fzf/key-bindings.zsh
-  source /usr/share/fzf/completion.zsh
-fi
+# # Arch
+# if [[ -f /usr/share/fzf/key-bindings.zsh ]]; then
+#   source /usr/share/fzf/key-bindings.zsh
+#   source /usr/share/fzf/completion.zsh
+# fi
 
-# Ubuntu
-if [[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ]]; then
-  source /usr/share/doc/fzf/examples/key-bindings.zsh
-  source /usr/share/doc/fzf/examples/completion.zsh
-fi
+# # Ubuntu
+# if [[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ]]; then
+#   source /usr/share/doc/fzf/examples/key-bindings.zsh
+#   source /usr/share/doc/fzf/examples/completion.zsh
+# fi
 
-# Local Git-cloned fzf
-if [[ -f "$HOME/.fzf/shell/key-bindings.zsh" ]]; then
-  source "$HOME/.fzf/shell/key-bindings.zsh"
-  source "$HOME/.fzf/shell/completion.zsh"
-fi
+# # Local Git-cloned fzf
+# if [[ -f "$HOME/.fzf/shell/key-bindings.zsh" ]]; then
+#   source "$HOME/.fzf/shell/key-bindings.zsh"
+#   source "$HOME/.fzf/shell/completion.zsh"
+# fi
 
 # =========================================================
 # Modular Config Files
 # =========================================================
+
+# =========================================================
+# For mac source zshenv. For linux, add in /etc/zsh/.zshenv
+# =========================================================
+source "$ZDOTDIR/.zshenv"
 
 # fzf configuration
 source "$ZDOTDIR/fzf.zsh"
@@ -107,10 +112,10 @@ source "$ZDOTDIR/fzf.zsh"
 source "$ZDOTDIR/aliases.zsh"
 
 # Custom keybindings
-source "$ZDOTDIR/bindings.zsh"
+# source "$ZDOTDIR/bindings.zsh"
 
 # Plugins and plugin manager
-source "$ZDOTDIR/plugins.zsh"
+ source "$ZDOTDIR/plugins.zsh"
 
 # Prompt/theme
 source "$ZDOTDIR/prompt.zsh"
@@ -123,3 +128,4 @@ source "$ZDOTDIR/prompt.zsh"
 if [[ -f "$ZDOTDIR/local.zsh" ]]; then
   source "$ZDOTDIR/local.zsh"
 fi
+
